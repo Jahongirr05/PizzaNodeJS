@@ -1,0 +1,3 @@
+<%- include("partials/header") %>
+<h1>Messages</h1><p>Newest messages first · timestamps in UTC</p><% if(!messages.length){ %><p>No messages yet.</p><% } %><% messages.forEach(m=>{ %><article class="card p-3 mb-3"><h3><%= m.name %></h3><small><%= m.createdAt.toISOString() %></small><p class="mt-2" style="white-space:pre-wrap"><%= m.body %></p></article><% }) %>
+<%- include("partials/footer") %>
