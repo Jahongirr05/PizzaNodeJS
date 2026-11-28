@@ -1,0 +1,1 @@
+const m=require('mongoose');module.exports=m.model('Pizza',new m.Schema({pname:{type:String,required:true,trim:true,unique:true,maxlength:100},categoryname:{type:String,required:true},vegetarian:{type:Boolean,required:true}}));

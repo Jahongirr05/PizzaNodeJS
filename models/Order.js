@@ -1,0 +1,1 @@
+const m=require('mongoose');module.exports=m.model('Order',new m.Schema({pizzaname:{type:String,required:true},amount:{type:Number,required:true},taken:{type:String,required:true},dispatched:{type:String,required:true}}));
