@@ -1,0 +1,1 @@
+const m=require('mongoose');module.exports=m.model('Message',new m.Schema({name:{type:String,required:true,trim:true,minlength:2,maxlength:100},email:{type:String,required:true,trim:true,match:/^[^\s@]+@[^\s@]+\.[^\s@]+$/,maxlength:254},body:{type:String,required:true,trim:true,minlength:5,maxlength:2000}},{timestamps:true}));
