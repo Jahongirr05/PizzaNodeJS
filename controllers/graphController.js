@@ -1,0 +1,1 @@
+const Order=require('../models/Order');exports.index=(req,res)=>res.render('graph');exports.data=async(req,res)=>{const rows=await Order.aggregate([{$group:{_id:'$pizzaname',quantity:{$sum:'$amount'}}},{$sort:{quantity:-1,_id:1}},{$limit:10}]);res.json(rows);};
