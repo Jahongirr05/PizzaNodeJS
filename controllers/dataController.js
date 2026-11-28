@@ -1,0 +1,2 @@
+const Pizza=require('../models/Pizza'),Category=require('../models/Category'),Order=require('../models/Order');
+exports.index=async(req,res)=>{const page=Math.max(1,Math.min(100000,parseInt(req.query.page)||1));const [pizzas,categories,orders,total]=await Promise.all([Pizza.find().sort({pname:1}).lean(),Category.find().sort({price:1}).lean(),Order.find().sort({_id:1}).skip((page-1)*25).limit(25).lean(),Order.countDocuments()]);res.render('database',{pizzas,categories,orders,page,pages:Math.max(1,Math.ceil(total/25)),total});};
