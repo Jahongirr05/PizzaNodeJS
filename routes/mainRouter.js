@@ -1,0 +1,18 @@
+const router=require('express').Router();
+const controller=require('../controllers/mainController');
+const isLoggedIn=(req,res,next)=>req.session.user?next():res.redirect('/login');
+const isAdmin=(req,res,next)=>req.session.user?.role==='admin'?next():res.redirect('/');
+router.get('/',controller.homeIndex);
+router.get('/register',controller.registerGet);
+router.post('/register',controller.registerPost);
+router.get('/login',controller.loginGet);
+router.post('/login',controller.loginPost);
+router.post('/logout',controller.logout);
+router.get('/user',isLoggedIn,controller.userIndex);
+const admin=require('../controllers/adminController');
+router.get('/admin',isAdmin,admin.index);router.get('/admin/new',isAdmin,admin.newForm);router.post('/admin/new',isAdmin,admin.create);router.get('/admin/edit/:id',isAdmin,admin.editForm);router.post('/admin/edit/:id',isAdmin,admin.update);router.post('/admin/delete/:id',isAdmin,admin.remove);
+router.get('/database',require('../controllers/dataController').index);
+const contact=require('../controllers/contactController');
+router.get('/contact',contact.form);router.post('/contact',contact.send);router.get('/messages',isLoggedIn,contact.list);
+const graph=require('../controllers/graphController');router.get('/graph',isLoggedIn,graph.index);router.get('/graph/data',isLoggedIn,graph.data);
+module.exports = router;
